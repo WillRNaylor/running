@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Running log</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <div class="page-heading"><h1>Running log</h1><p id="date-range" class="muted"></p></div>
+    <div id="status" role="status" class="notice">Loading activities...</div>
+    <nav class="tabs" aria-label="Running log views">
+      <button type="button" class="tab active" data-view="overview" aria-current="page">Overview</button>
+      <button type="button" class="tab" data-view="activities">Activities</button>
+      <button type="button" class="tab" data-view="compare">Compare workouts</button>
+    </nav>
+    <section id="overview" class="view">
+      <div id="summary" class="summary"></div>
+      <div class="section-heading"><h2>Weekly distance (effort)</h2><span class="muted">km / week</span></div>
+      <div id="weekly-chart" class="weekly-chart"></div>
+      <div id="weekly-legend" class="legend"></div>
+      <p class="footnote">Split distances are rounded; classified proportions are adjusted to the activity total. Runs without splits are unclassified.</p>
+      <div class="section-heading"><h2>Weekly distance (proportion)</h2><span class="muted">km / week</span></div>
+      <div id="distance-proportion-chart" class="weekly-chart"></div>
+      <div class="section-heading"><h2>Weekly time on feet</h2><span class="muted">hours / week</span></div>
+      <div id="time-chart" class="weekly-chart"></div>
+    </section>
+    <section id="activities" class="view" hidden>
+      <div class="section-heading"><h2>Activities</h2><span id="activity-count" class="muted"></span></div>
+      <div id="activity-list" class="activity-list"></div>
+      <div id="detail" class="detail" hidden></div>
+    </section>
+    <section id="compare" class="view" hidden>
+      <div class="section-heading"><h2>Compare workouts</h2></div>
+      <div class="compare-controls"><label for="role-select">Lap selection</label><select id="role-select"><option value="interval">Intervals</option><option value="short effort">Short efforts</option><option value="hard">Hard intensity</option><option value="moderate">Moderate intensity</option><option value="easy">Easy intensity</option><option value="all">All running laps</option></select><label for="select-from">Select from</label><select id="select-from"><option value="all">All</option><option value="" hidden>Custom selection</option></select><button id="select-none" type="button" class="secondary">Clear</button></div>
+      <div class="compare-layout"><div id="compare-options" class="compare-options"></div><div><div id="compare-chart" class="compare-chart"></div><div id="compare-table"></div></div></div>
+      <p class="footnote">Pace is total time / distance. HR is time-weighted over laps with a valid HR. Laps are inferred, not a measurement of intent.</p>
+    </section>
+  </main>
+</body>
+</html>

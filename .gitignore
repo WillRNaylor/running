@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+/data/
+/garmin_data/
+/Activities.csv
